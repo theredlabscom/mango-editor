@@ -3,17 +3,56 @@ document.addEventListener("DOMContentLoaded", () => {
     const editor = ace.edit("editor");
     editor.setTheme("ace/theme/monokai"); // Or any other theme you like
     editor.session.setMode("ace/mode/javascript"); // Default mode, can be changed based on file type
-    editor.setOptions({
-        // fontSize: "16px",
-        // enableLiveAutocompletion: true,
-        // enableBasicAutocompletion: true
-    });
+    editor.setOptions({});
+    editor.setReadOnly(false); // Enable editing
 
     const fileListElement = document.getElementById('file-list');
     const sidebarElement = document.querySelector('.sidebar');
     const toggleSidebarBtn = document.getElementById('toggle-sidebar');
 
-    // 2. Dummy file data (in a real application, you'd fetch this from a server)
+    // 2. Initialize Xterm.js Terminal
+    const terminal = new Terminal({
+        cursorBlink: true,
+        theme: {
+            background: '#272822', // Ensure dark background
+            foreground: '#ffffff' // Ensure light text
+        }
+    });
+    const fitAddon = new FitAddon.FitAddon();
+    terminal.loadAddon(fitAddon);
+
+    terminal.open(document.getElementById('terminal-container'));
+    fitAddon.fit(); // Make terminal fit its container
+
+    terminal.write('Hello from Xterm.js!\r\n');
+    terminal.write('$ ');
+
+    let line = '';
+    terminal.onData(e => {
+        // Simulate a simple command line
+        switch (e) {
+            case '\r': // Enter key
+                terminal.writeln('');
+                if (line.length > 0) {
+                    terminal.writeln(`You typed: ${line}`);
+                }
+                terminal.write('$ ');
+                line = '';
+                break;
+            case '\x7F': // Backspace (DEL)
+                // Do not delete the prompt
+                if (line.length > 0) {
+                    terminal.write('\b \b');
+                    line = line.slice(0, -1);
+                }
+                break;
+            default: // Other characters
+                terminal.write(e);
+                line += e;
+        }
+    });
+
+    // 3. Dummy file data (in a real application, you'd fetch this from a server)
     const files = [
         { name: 'index.html', content: `<!DOCTYPE html>\n<html>\n<head>\n    <title>My App</title>\n</head>\n<body>\n    <h1>Hello World</h1>\n</body>\n</html>`, mode: 'html' },
         { name: 'style.css', content: `body {\n    font-family: sans-serif;\n    color: #333;\n}`, mode: 'css' },
