@@ -96,17 +96,40 @@ body {
 }
 
 
-.editor-container {
+/* New CSS for main-content, editor, and terminal */
+.main-content { /* This now replaces .editor-container's role as flex-grow */
     flex-grow: 1;
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* Stack editor and terminal vertically */
+    height: 100%; /* Ensure it takes full height of container */
+    overflow: hidden; /* Prevent scrollbars on this container */
 }
 
 #editor {
-    flex-grow: 1;
-    height: 100%;
+    flex-grow: 3; /* Editor takes up more space than terminal (e.g., 3 parts) */
+    height: 100%; /* Important for Ace to fill its flex item */
     width: 100%;
-    font-size: 14px;
+    font-size: 16px;
+    border-bottom: 1px solid #3e4451; /* Separator between editor and terminal */
+    box-sizing: border-box; /* Include padding/border in element's total width and height */
+}
+
+#terminal-container {
+    flex-grow: 1; /* Terminal takes up remaining space (e.g., 1 part) */
+    background-color: #000; /* Typical terminal background */
+    color: #fff; /* Typical terminal text color */
+    padding: 10px;
+    box-sizing: border-box; /* Include padding in element's total width and height */
+    overflow: hidden; /* Xterm.js handles its own scrolling */
+}
+
+/* Xterm.js custom styling (optional) */
+.xterm .xterm-viewport {
+    overflow-y: auto; /* Enable scroll for terminal content */
+}
+
+.xterm-theme-dark .xterm-cursor {
+    background-color: #fff;
 }
 
 .jetbrains-mono-100 {
