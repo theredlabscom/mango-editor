@@ -9,4 +9,4 @@ RUN pip install -r requirements.txt
 
 EXPOSE 8000
 
-ENTRYPOINT ["fastapi", "run", "./app/main.py", "--host=0.0.0.0", "--reload"]
+ENTRYPOINT ["fastapi", "run", "./api/main.py", "--host=0.0.0.0", "--reload"]
