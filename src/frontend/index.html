@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for the collapse icon (optional, you can use a simple character too) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Files</h2>
+                <button id="toggle-sidebar" class="collapse-btn">
+                    <i class="fas fa-chevron-left"></i> <!-- Left arrow for collapse -->
+                </button>
+            </div>
+            <ul id="file-list">
+                <!-- File names will be loaded here by JavaScript -->
+            </ul>
+        </div>
+        <div class="editor-container">
+            <div id="editor" class="jetbrains-mono-200">&lt;?php phpinfo(); ?&gt;</div>
+        </div>
+    </div>
+
+    <!-- Ace Editor CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
